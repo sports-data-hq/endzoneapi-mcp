@@ -8,6 +8,51 @@
 
 Website: https://endzoneapi.com?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp · Docs: https://endzoneapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp · Get a key: https://endzoneapi.com/signup?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp
 
+## First call in plain Python
+
+No package needed: standard library only. Set `ENDZONEAPI_API_KEY` to your key (free at https://endzoneapi.com/signup) and run this. `get_standings` costs 2 credits.
+
+```python
+import json, os, urllib.request
+
+req = urllib.request.Request(
+    "https://mcp.endzoneapi.com/v1/get_standings",
+    data=json.dumps({"season": 2025, "division": "AFC West"}).encode(),
+    headers={"x-api-key": os.environ["ENDZONEAPI_API_KEY"], "content-type": "application/json"},
+)
+with urllib.request.urlopen(req) as resp:
+    data = json.load(resp)["data"]
+    print("credits left:", resp.headers["x-credits-remaining"])
+rows = next(v for v in data.values() if isinstance(v, list))
+for row in rows[:5]:
+    print(row)
+```
+
+Every tool works the same way: POST https://mcp.endzoneapi.com/v1/<tool>, JSON in, `{"data": ...}` out, with `X-Credits-Used` and `X-Credits-Remaining` headers.
+
+## EndzoneAPI at a glance
+
+- NFL data and odds API: NFL player props by sportsbook since 2023, plus play-by-play with EPA, stats and odds. REST and MCP.
+- 30 tools (29 on the free plan; get_prop_projections needs a paid plan). Each call costs 1 to 25 credits; the table below has every price.
+- Free: 500 credits every month, no card. Plans: Starter $19/month (10,000 credits), Pro $49/month (30,000 credits), Scale $149/month (125,000 credits), Business $299/month (300,000 credits). Top-ups: 400 credits per $1, from $5.
+- MCP server: https://mcp.endzoneapi.com/mcp?key=YOUR_API_KEY (or the key in an `x-api-key` header; Claude and ChatGPT connect with a sign-in instead)
+- REST: POST https://mcp.endzoneapi.com/v1/<tool> with your key in an `x-api-key` header and the arguments as a JSON body.
+- Python: `pip install endzoneapi`. JavaScript: `npm install endzoneapi`
+- Games: 7,500+. Every regular season and playoff game since 1999, with the consensus closing spread and total.
+- Plays: 1,200,000+. Play-by-play since 1999 with EPA, win probability, success rate, and CPOE.
+- Player stat lines: 470,000+. Weekly player box scores since 1999 across passing, rushing, receiving, defense, kicking, and returns.
+
+| Credits | Tools |
+| --- | --- |
+| 1 | list_teams |
+| 2 | get_standings, get_schedule, search_players, get_injuries, get_depth_chart |
+| 5 | get_games, get_team_stats, get_player_stats, get_player_leaders, get_snap_counts, get_advanced_stats, get_fourth_down, get_playoff_projections, get_live_win_probability, get_game_probabilities |
+| 10 | get_plays, get_odds, get_game_detail, get_head_to_head, get_player_props, get_alt_lines, get_prop_history, get_prop_movement, get_alt_player_props, get_market_odds, get_prop_probabilities |
+| 25 | get_prop_projections (paid plans), get_line_movement, get_prop_backtest |
+
+- get_player_props: 10 credits a game before it starts and 20 once it has been played (accounts opened before October 30 2026 pay 10 for every game).
+- get_prop_history: 10 credits for every 25 games already played that a call covers, and at least 10 a call (accounts opened before November 1 2026 pay 10 a call).
+
 ```
 You:    "What was the closing spread for every Chiefs game last season?"
 Claude: [calls get_games -> one call, every game with spread, total and moneyline]
@@ -139,7 +184,9 @@ Every tool is `POST /v1/{tool}` with a JSON body.
 - **Google Sheets:** `=SDHQ("endzoneapi","list_teams")` fills a live table: https://sportsdatahq.com/sheets?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp
 - **REST:** `POST https://mcp.endzoneapi.com/v1/<tool>` with an `x-api-key` header: https://endzoneapi.com/docs?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp
 
-## Tools (26)
+## Tools (30)
+
+Every tool with its credit cost is in the table near the top of this README. The descriptions below cover most of them.
 
 | Tool | What it returns |
 |------|-----------------|
