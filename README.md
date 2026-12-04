@@ -201,7 +201,7 @@ Every tool with its credit cost is in the table near the top of this README. The
 | `get_player_stats` | Weekly and season stat lines for one player: passing, rushing, receiving, defense, kicking, fantasy |
 | `get_player_leaders` | Leaderboard for any stat, filtered by position, team, and season |
 | `get_snap_counts` | Offensive, defensive, and special-teams snaps and shares by game or player |
-| `get_advanced_stats` | Next Gen Stats tracking metrics and Pro Football Reference advanced stats |
+| `get_advanced_stats` | Player tracking metrics and advanced charting stats |
 | `get_plays` | Play-by-play with EPA, win probability, situation filters |
 | `get_odds` | Odds by game with bookmaker filters |
 | `get_game_detail` | Full game detail with team stats, starting QBs, odds, weather, and officials |
@@ -222,7 +222,7 @@ Every tool with its credit cost is in the table near the top of this README. The
 - Play-by-play for every game since 1999 with EPA, win probability and model columns
 - Closing spread, total and moneyline for every game since 1999; per-book odds from 2020 (up to 8 books, hourly in season from 2026)
 - Player prop lines from 2023, captured live before every game
-- Weekly player and team stats, injuries (2009+), depth charts (2001+), snap counts (2012+), Next Gen Stats, FTN charting (2022+)
+- Weekly player and team stats, injuries (2009+), depth charts (2001+), snap counts (2012+), player tracking metrics, charting stats (2022+)
 
 Coverage by season, read live from the database: https://endzoneapi.com/data/historical-odds?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp, https://endzoneapi.com/data/player-props?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp and https://endzoneapi.com/data/play-by-play?utm_source=github&utm_medium=readme&utm_campaign=endzoneapi-mcp
 
